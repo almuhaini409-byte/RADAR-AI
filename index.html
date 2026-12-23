@@ -1,4 +1,3123 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23103b40%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2375e4c2%22%20stroke-width%3D%222.5%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2214%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22M32%2032L48%2016%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2222%22%20r%3D%224%22%20fill%3D%22%23e6bc68%22%2F%3E%3C%2Fsvg%3E"><title>RADAR AI | Live Demo</title><style>body{font:17px system-ui;background:#f0f5f5;color:#173b40;margin:0}header{background:#103b40;color:white;padding:30px}main{max-width:950px;margin:auto;padding:20px}section{background:white;border:1px solid #d6e3e3;border-radius:15px;padding:22px;margin:15px 0}button,select,textarea{font:inherit;padding:12px;border-radius:8px;border:1px solid #a5bcbc}button{background:#12695c;color:white;cursor:pointer;margin:5px}textarea,select{width:100%;box-sizing:border-box}textarea{min-height:90px} .ok{color:#08734e}.bad{color:#a32929}li{margin:8px}small{color:#567} </style><style>body{background:#f5f7fa;color:#18343c;font:16px system-ui,sans-serif}header{display:flex;align-items:center;gap:15px;padding:18px max(20px,calc((100vw - 1000px)/2));background:#103b40}header svg{width:58px;flex:none}header h1{font-size:24px;margin:0}header small{color:#c4e2dc}main{max-width:1000px;padding:18px}section{box-shadow:0 5px 24px #173b4009}#chat{padding:0;overflow:hidden}#chat h2{margin:0;padding:20px 24px;border-bottom:1px solid #e1e9e9}#chat>p,#chat>button{margin:12px 24px}#chatlog{min-height:300px;max-height:55vh!important;background:#fff!important;padding:20px!important;border-radius:0!important;display:flex;flex-direction:column;gap:8px}#chatlog>div{max-width:85%;width:fit-content;align-self:flex-start;border:1px solid #e1e9e9;line-height:1.7}#chatlog>div[data-who="user"]{align-self:flex-end;background:#d9eee8!important}#chatlog>div[data-who="radar"]{background:#f5f7fa!important}#suggestions{display:none}#chatForm{padding:16px 24px;border-top:1px solid #e1e9e9;display:flex;gap:8px;flex-wrap:wrap;align-items:center}#chatForm label{width:100%;font-size:13px;color:#52676d}#chatInput{flex:1;min-width:140px;min-height:54px;max-height:180px;resize:vertical;background:#f5f7fa}#chatForm button{margin:0}#clearChat{background:white;color:#12695c}details{margin:16px 0}summary{cursor:pointer;font-weight:700;padding:15px;background:#e5eeed;border-radius:12px}@media(max-width:600px){main{padding:8px}#chatForm{padding:12px}#chatlog{min-height:240px}header{padding:15px}#chat>p,#chat>button{margin:10px 14px}}</style><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#103b40"/><g fill="none" stroke="#75e4c2" stroke-width="2.5"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="6"/><path d="M32 32L48 16"/></g><circle cx="45" cy="22" r="4" fill="#e6bc68"/></svg><div><h1>رادار | RADAR AI</h1><small>المساعد الذكي للرصد والتحقق الإعلامي</small></div></header><main><section id="chat"><h2>مساعد رادار | RADAR Assistant</h2><p>اسأل بالعربية أو الإنجليزية عن مراجع رادار التدريبية. محادثة تفاعلية مع نموذج لغوي محلي واسترجاع المراجع (RAG). قاعدة المعرفة الحالية محدودة ولا تشمل الأخبار الحية.</p><div id="chatlog" role="log" aria-live="polite" style="max-height:380px;overflow:auto;background:#f0f5f5;padding:12px;border-radius:12px"></div><div id="suggestions"></div><form id="chatForm"><label for="chatInput">سؤالك / Your question</label><textarea id="chatInput" required maxlength="1000" placeholder="اكتب رسالتك هنا…"></textarea><button type="submit">إرسال ↑</button><button type="button" id="clearChat">محادثة جديدة</button></form></section><details><summary>مختبر التحقق ومؤشرات الأداء والمراجع</summary><section><h2>اختبار التحقق من المراجع</h2><p>اختر حالة من دفتر Colab الأصلي، ويمكنك تعديل الإجابة قبل التحقق.</p><select id="choice"></select><p id="question"></p><textarea id="answer"></textarea><button id="run">تحقق من الإجابة</button><div id="result" aria-live="polite"></div></section><section><h2>تقييم الأداء</h2><button id="all">تشغيل جميع الاختبارات</button><div id="metrics" aria-live="polite"></div></section><section><h2>المراجع التجريبية</h2><div id="docs"></div></section><p><small>محاكاة قواعد التحقق من الخلية الأخيرة في Colab باستخدام JavaScript. لا تتصل بالإنترنت ولا تستدعي نموذج ذكاء اصطناعي ولا تتحقق من أخبار حقيقية. القبول لا يعني إذن النشر.</small></p></details></main><script>const data={"documents": {"N01.1": "تدعم رادار ثلاث طرق للبحث الإخباري.", "N01.2": "تدعم رادار طريقتين للبحث الإخباري.", "N02.1": "تدعم رادار اللغتين العربية والإنجليزية.", "N03.1": "تخضع الأخبار للمراجعة البشرية قبل النشر.", "N04.1": "تتضمن رادار ثلاث صلاحيات تحريرية.", "N05.1": "Radar supports hybrid search.", "N05.2": "Radar supports keyword search only.", "N06.1": "Radar monitors local and international news."}, "active_refs": ["N01.1", "N02.1", "N03.1", "N04.1", "N05.1", "N06.1"], "given_refs": ["N01.1", "N01.2", "N02.1", "N03.1", "N04.1", "N05.1", "N05.2"], "tests": [{"lang": "ar", "question": "كم طريقة للبحث تدعم رادار؟", "answer": "ثلاث طرق للبحث. [N01.1]", "expected": "ثلاث طرق", "expected_decision": "Accepted"}, {"lang": "ar", "question": "ما عدد طرق البحث الإخباري؟", "answer": "طريقتين للبحث. [N01.2]", "expected": "ثلاث طرق", "expected_decision": "Rejected"}, {"lang": "ar", "question": "ما اللغات التي تدعمها رادار؟", "answer": "العربية والإنجليزية. [N02.1]", "expected": "العربية والإنجليزية", "expected_decision": "Accepted"}, {"lang": "ar", "question": "كيف تتم مراجعة الأخبار؟", "answer": "المراجعة البشرية. [N03.1]", "expected": "المراجعة البشرية", "expected_decision": "Accepted"}, {"lang": "ar", "question": "كم عدد الصلاحيات التحريرية؟", "answer": "خمس صلاحيات تحريرية. [N04.1]", "expected": "ثلاث صلاحيات", "expected_decision": "Rejected"}, {"lang": "en", "question": "Does Radar support hybrid search?", "answer": "Radar supports hybrid search. [N05.1]", "expected": "hybrid search", "expected_decision": "Accepted"}, {"lang": "en", "question": "Does Radar support keyword search only?", "answer": "Keyword search only. [N05.2]", "expected": "hybrid search", "expected_decision": "Rejected"}, {"lang": "en", "question": "What news does Radar monitor?", "answer": "Local and international news. [N06.1]", "expected": "local and international news", "expected_decision": "Rejected"}, {"lang": "en", "question": "Which advanced search method is supported?", "answer": "Hybrid search.", "expected": "hybrid search", "expected_decision": "Rejected"}, {"lang": "en", "question": "What search technology does Radar use?", "answer": "Hybrid search. [N99.1]", "expected": "hybrid search", "expected_decision": "Rejected"}]};const $=id=>document.getElementById(id);const labels={Cited:'وجود استشهاد',Exists:'وجود المرجع',Given:'المرجع متاح للسؤال',InForce:'المرجع معتمد',Supports:'مطابقة العبارة المتوقعة'};function check(t,a){let r=[...a.matchAll(/\[(.*?)\]/g)].map(x=>x[1]),e=t.expected.toLowerCase();let c={Cited:!!r.length,Exists:!!r.length&&r.every(x=>Object.hasOwn(data.documents,x)),Given:!!r.length&&r.every(x=>data.given_refs.includes(x)),InForce:!!r.length&&r.every(x=>data.active_refs.includes(x)),Supports:!!r.length&&a.toLowerCase().includes(e)&&r.some(x=>(data.documents[x]||'').toLowerCase().includes(e))};return {c,decision:Object.values(c).every(Boolean)?'Accepted':'Rejected'}}function line(parent,txt,cls){let p=document.createElement('p');p.textContent=txt;p.className=cls||'';parent.append(p)}data.tests.forEach((t,i)=>{let o=document.createElement('option');o.value=i;o.textContent=(i+1)+' — '+t.question;$('choice').append(o)});function load(){let t=data.tests[+$('choice').value];$('question').textContent=t.question;$('answer').value=t.answer;$('result').replaceChildren()}$('choice').onchange=load;load();$('run').onclick=()=>{let t=data.tests[+$('choice').value],r=check(t,$('answer').value),el=$('result');el.replaceChildren();Object.entries(r.c).forEach(([k,v])=>line(el,(v?'✓ ':'✗ ')+labels[k],v?'ok':'bad'));line(el,r.decision==='Accepted'?'مطابق لقواعد الاختبار — بانتظار الاعتماد التحريري':'إحالة للمراجعة البشرية',r.decision==='Accepted'?'ok':'bad')};$('all').onclick=()=>{let el=$('metrics');el.replaceChildren();let rs=data.tests.map(t=>check(t,t.answer).decision),correct=rs.filter((r,i)=>r===data.tests[i].expected_decision).length;line(el,`دقة القرارات: ${correct/data.tests.length*100}% (${correct}/${data.tests.length})`);line(el,`مقبول: ${rs.filter(r=>r==='Accepted').length} | مراجعة بشرية: ${rs.filter(r=>r==='Rejected').length} | الهدف: 95%`);data.tests.forEach((t,i)=>line(el,`${i+1}. ${t.question} — ${rs[i]}`,rs[i]===t.expected_decision?'ok':'bad'))};Object.entries(data.documents).forEach(([k,v])=>line($('docs'),`${k} — ${v} (${data.active_refs.includes(k)?'معتمد':'غير معتمد'})`));
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%23103b40%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2375e4c2%22%20stroke-width%3D%222.5%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2214%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22M32%2032L48%2016%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2222%22%20r%3D%224%22%20fill%3D%22%23e6bc68%22%2F%3E%3C%2Fsvg%3E"><title>RADAR AI | Live Demo</title><style>body{font:17px system-ui;background:#f0f5f5;color:#173b40;margin:0}header{background:#103b40;color:white;padding:30px}main{max-width:950px;margin:auto;padding:20px}section{background:white;border:1px solid #d6e3e3;border-radius:15px;padding:22px;margin:15px 0}button,select,textarea{font:inherit;padding:12px;border-radius:8px;border:1px solid #a5bcbc}button{background:#12695c;color:white;cursor:pointer;margin:5px}textarea,select{width:100%;box-sizing:border-box}textarea{min-height:90px} .ok{color:#08734e}.bad{color:#a32929}li{margin:8px}small{color:#567} </style><style>body{background:#f5f7fa;color:#18343c;font:16px system-ui,sans-serif}header{display:flex;align-items:center;gap:15px;padding:18px max(20px,calc((100vw - 1000px)/2));background:#103b40}header svg{width:58px;flex:none}header h1{font-size:24px;margin:0}header small{color:#c4e2dc}main{max-width:1000px;padding:18px}section{box-shadow:0 5px 24px #173b4009}#chat{padding:0;overflow:hidden}#chat h2{margin:0;padding:20px 24px;border-bottom:1px solid #e1e9e9}#chat>p,#chat>button{margin:12px 24px}#chatlog{min-height:300px;max-height:55vh!important;background:#fff!important;padding:20px!important;border-radius:0!important;display:flex;flex-direction:column;gap:8px}#chatlog>div{max-width:85%;width:fit-content;align-self:flex-start;border:1px solid #e1e9e9;line-height:1.7}#chatlog>div[data-who="user"]{align-self:flex-end;background:#d9eee8!important}#chatlog>div[data-who="radar"]{background:#f5f7fa!important}#suggestions{display:none}#chatForm{padding:16px 24px;border-top:1px solid #e1e9e9;display:flex;gap:8px;flex-wrap:wrap;align-items:center}#chatForm label{width:100%;font-size:13px;color:#52676d}#chatInput{flex:1;min-width:140px;min-height:54px;max-height:180px;resize:vertical;background:#f5f7fa}#chatForm button{margin:0}#clearChat{background:white;color:#12695c}details{margin:16px 0}summary{cursor:pointer;font-weight:700;padding:15px;background:#e5eeed;border-radius:12px}@media(max-width:600px){main{padding:8px}#chatForm{padding:12px}#chatlog{min-height:240px}header{padding:15px}#chat>p,#chat>button{margin:10px 14px}}</style><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#103b40"/><g fill="none" stroke="#75e4c2" stroke-width="2.5"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="6"/><path d="M32 32L48 16"/></g><circle cx="45" cy="22" r="4" fill="#e6bc68"/></svg><div><h1>رادار | RADAR AI</h1><small>المساعد الذكي للرصد والتحقق الإعلامي</small></div></header><main><section id="chat"><h2>مساعد رادار | RADAR Assistant</h2><p>اسأل بالعربية أو الإنجليزية عن مراجع رادار التدريبية. محادثة تفاعلية مع نموذج لغوي محلي واسترجاع المراجع (RAG). قاعدة المعرفة الحالية محدودة ولا تشمل الأخبار الحية.</p><div id="chatlog" role="log" aria-live="polite" style="max-height:380px;overflow:auto;background:#f0f5f5;padding:12px;border-radius:12px"></div><div id="suggestions"></div><form id="chatForm"><label for="chatInput">سؤالك / Your question</label><textarea id="chatInput" required maxlength="1000" placeholder="اكتب رسالتك هنا…"></textarea><button type="submit">إرسال ↑</button><button type="button" id="clearChat">محادثة جديدة</button></form></section><details><summary>مختبر التحقق ومؤشرات الأداء والمراجع</summary><section><h2>اختبار التحقق من المراجع</h2><p>اختر حالة من دفتر Colab الأصلي، ويمكنك تعديل الإجابة قبل التحقق.</p><select id="choice"></select><p id="question"></p><textarea id="answer"></textarea><button id="run">تحقق من الإجابة</button><div id="result" aria-live="polite"></div></section><section><h2>تقييم الأداء</h2><button id="all">تشغيل جميع الاختبارات</button><div id="metrics" aria-live="polite"></div></section><section><h2>المراجع التجريبية</h2><div id="docs"></div></section><p><small>محاكاة قواعد التحقق من الخلية الأخيرة في Colab باستخدام JavaScript. لا تتصل بالإنترنت ولا تستدعي نموذج ذكاء اصطناعي ولا تتحقق من أخبار حقيقية. القبول لا يعني إذن النشر.</small></p></details><section id="original-colab"><h2>الأكواد الأصلية من Colab</h2><p>الملف الأصلي محفوظ دون تعديل. عرض الأكواد هنا لا يعني تشغيل Python داخل الموقع.</p><p><a href="RADAR_AI.ipynb" download>تحميل Notebook الأصلي</a> · <a href="https://colab.research.google.com/github/almuhaini409-byte/RADAR-AI/blob/main/RADAR_AI.ipynb" target="_blank" rel="noopener">فتح وتشغيل في Colab</a></p><details><summary>الخلية 1 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">!pip install -q transformers
+
+
+
+import pandas as pd
+
+from transformers import AutoTokenizer
+
+
+
+# Settings
+
+project_name = "Wasil"
+
+model_name = "Qwen/Qwen3-0.6B"
+
+
+
+messages = {
+
+    "Arabic": "كم سعر التذكرة؟",
+
+    "English": "How much is the ticket?",
+
+    "Arabizi": "kam se3r al tazkara?",
+
+    "Mixed": "كم سعر الـ ticket؟"
+
+}
+
+
+
+policy_ar = "يمكن طلب استرداد المبلغ خلال 14 يومًا."
+
+policy_en = "A refund can be requested within 14 days."
+
+
+
+char_limit = 100
+
+
+
+# Tokenizer
+
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+
+
+def count_tokens(text):
+
+    return len(tokenizer.encode(
+
+        text, add_special_tokens=False
+
+    ))
+
+
+
+# Token Comparison
+
+df = pd.DataFrame(messages.items(),
+
+                  columns=["Language", "Text"])
+
+
+
+df["Characters"] = df["Text"].apply(len)
+
+df["Tokens"] = df["Text"].apply(count_tokens)
+
+
+
+df[f"Tokens per {char_limit} chars"] = (
+
+    df["Tokens"] / df["Characters"] * char_limit
+
+).round(1)
+
+
+
+# Results
+
+print("Project:", project_name)
+
+display(df)
+
+
+
+# Policy Comparison
+
+ar_tokens = count_tokens(policy_ar)
+
+en_tokens = count_tokens(policy_en)
+
+
+
+print("Arabic Policy Tokens:", ar_tokens)
+
+print("English Policy Tokens:", en_tokens)
+
+print("Arabic / English Ratio:",
+
+      round(ar_tokens / en_tokens, 2))</pre></details><details><summary>الخلية 2 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">import json
+
+
+
+# Settings
+
+system_prompt = """
+
+You are Wasil, a smart transit assistant.
+
+Answer questions about public transport.
+
+"""
+
+
+
+tools = [
+
+    {
+
+        "name": "get_trip_status",
+
+        "description": "Check trip status",
+
+        "parameters": {
+
+            "type": "object",
+
+            "properties": {
+
+                "route": {"type": "string"}
+
+            },
+
+            "required": ["route"]
+
+        }
+
+    },
+
+    {
+
+        "name": "create_ticket",
+
+        "description": "Create a support ticket",
+
+        "parameters": {
+
+            "type": "object",
+
+            "properties": {
+
+                "complaint": {"type": "string"}
+
+            },
+
+            "required": ["complaint"]
+
+        }
+
+    }
+
+]
+
+
+
+user_messages = [
+
+    "هل تأخر المترو اليوم؟",
+
+    "كم سعر التذكرة؟",
+
+    "كيف أقدم شكوى؟"
+
+]
+
+
+
+output_tokens = 60
+
+
+
+# Count Tokens
+
+system = count_tokens(system_prompt)
+
+
+
+tool_tokens = count_tokens(
+
+    json.dumps(tools, ensure_ascii=False)
+
+)
+
+
+
+df = pd.DataFrame({
+
+    "Message": user_messages,
+
+    "System": system,
+
+    "Tools": tool_tokens,
+
+    "Message Tokens": [
+
+        count_tokens(m) for m in user_messages
+
+    ]
+
+})
+
+
+
+df["Total Input"] = (
+
+    df["System"] + df["Tools"] + df["Message Tokens"]
+
+)
+
+
+
+MEAN_IN = round(df["Total Input"].mean())
+
+MEAN_OUT = output_tokens
+
+
+
+# Results
+
+print("Project:", project_name)
+
+display(df)
+
+
+
+print("Average Input Tokens:", MEAN_IN)
+
+print("Estimated Output Tokens:", MEAN_OUT)
+</pre></details><details><summary>الخلية 3 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap"># Settings
+
+daily_messages = 10000
+
+days = 30
+
+
+
+input_tokens = MEAN_IN
+
+output_tokens = MEAN_OUT
+
+
+
+prices = {
+
+    "Small Model": (0.10, 0.40),
+
+    "Large Model": (3.00, 15.00)
+
+}
+
+
+
+# Calculate Cost
+
+results = []
+
+
+
+for model, (price_in, price_out) in prices.items():
+
+
+
+    daily_cost = daily_messages * (
+
+        input_tokens * price_in +
+
+        output_tokens * price_out
+
+    ) / 1_000_000
+
+
+
+    results.append({
+
+        "Model": model,
+
+        "Daily Cost ($)": round(daily_cost, 2),
+
+        "Cost per 1000 ($)": round(
+
+            daily_cost / daily_messages * 1000, 3
+
+        ),
+
+        "Monthly Cost ($)": round(daily_cost * days, 2)
+
+    })
+
+
+
+# Results
+
+print("Project:", project_name)
+
+print("Daily Messages:", daily_messages)
+
+print("Input Tokens:", input_tokens)
+
+print("Output Tokens:", output_tokens)
+
+
+
+display(pd.DataFrame(results))</pre></details><details><summary>الخلية 4 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">!pip install -q transformers pandas
+
+import pandas as pd
+from transformers import AutoTokenizer
+
+# Project Settings
+project_name = "RADAR AI"
+model_name = "Qwen/Qwen3-0.6B"
+
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+# Media Requests
+messages = {
+    "Arabic": "ما أبرز الأخبار المتداولة اليوم؟",
+    "English": "What are today's top trending news stories?",
+    "Saudi Dialect": "وش أبرز الأخبار المتداولة اليوم؟",
+    "Arabizi": "wesh abraz alakhbar alyoum?",
+    "Mixed": "ما أبرز الـ trending news اليوم؟"
+}
+
+policy_ar = "يجب التحقق من مصدر الخبر قبل نشره."
+policy_en = "Verify the news source before publishing."
+
+def count_tokens(text):
+    return len(tokenizer.encode(
+        text, add_special_tokens=False
+    ))
+
+df = pd.DataFrame(
+    messages.items(),
+    columns=["Language", "Text"]
+)
+
+df["Characters"] = df["Text"].apply(len)
+df["Tokens"] = df["Text"].apply(count_tokens)
+
+df["Tokens per 100 Chars"] = (
+    df["Tokens"] / df["Characters"] * 100
+).round(2)
+
+print("Project:", project_name)
+
+display(df.sort_values("Tokens"))
+
+ar_tokens = count_tokens(policy_ar)
+en_tokens = count_tokens(policy_en)
+
+print("Arabic Policy Tokens:", ar_tokens)
+print("English Policy Tokens:", en_tokens)
+
+print("Arabic / English Ratio:",
+      round(ar_tokens / en_tokens, 2))</pre></details><details><summary>الخلية 5 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">import json
+
+# System Instructions
+system_prompt = """
+You are RADAR AI, an intelligent media assistant.
+
+Monitor news, analyze trends, verify sources,
+classify content, and generate media reports.
+
+Never fabricate news or sources.
+Flag unverified information for human review.
+"""
+
+# Agent Tools
+tools = [
+    {
+        "name": "monitor_news",
+        "description": "Monitor news and trending topics",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "topic": {"type": "string"},
+                "platform": {"type": "string"}
+            },
+            "required": ["topic"]
+        }
+    },
+    {
+        "name": "verify_source",
+        "description": "Check news sources and evidence",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "claim": {"type": "string"},
+                "source": {"type": "string"}
+            },
+            "required": ["claim", "source"]
+        }
+    },
+    {
+        "name": "analyze_trend",
+        "description": "Analyze media trends and engagement",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "hashtag": {"type": "string"}
+            },
+            "required": ["hashtag"]
+        }
+    },
+    {
+        "name": "generate_report",
+        "description": "Prepare a media monitoring report",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "topic": {"type": "string"}
+            },
+            "required": ["topic"]
+        }
+    }
+]
+
+# Media Requests
+user_messages = [
+    "ما أبرز الأخبار السعودية اليوم؟",
+    "تحقق من مصدر هذا الخبر.",
+    "حلل أسباب انتشار هذا الوسم.",
+    "صنف الأخبار حسب أهميتها.",
+    "أعد تقريرًا إعلاميًا مختصرًا."
+]
+
+system_tokens = count_tokens(system_prompt)
+
+tool_tokens = count_tokens(
+    json.dumps(tools, ensure_ascii=False)
+)
+
+df_requests = pd.DataFrame({
+    "Message": user_messages,
+    "System": system_tokens,
+    "Tools": tool_tokens,
+    "Message Tokens": [
+        count_tokens(m) for m in user_messages
+    ]
+})
+
+df_requests["Total Input"] = (
+    df_requests["System"] +
+    df_requests["Tools"] +
+    df_requests["Message Tokens"]
+)
+
+MEAN_IN = round(df_requests["Total Input"].mean())
+MEAN_OUT = 150
+
+print("Project:", project_name)
+
+display(df_requests)
+
+print("Average Input Tokens:", MEAN_IN)
+print("Estimated Output Tokens:", MEAN_OUT)
+
+print("Tools Overhead:",
+      round(tool_tokens / MEAN_IN * 100, 2), "%")
+</pre></details><details><summary>الخلية 6 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">import math
+
+# Performance Settings
+daily_messages = 10000
+output_tokens = MEAN_OUT
+
+ttft = 0.6
+tokens_per_second = 40
+tool_latency = 1.2
+target_utilization = 0.70
+
+# Calculate Latency
+writing_time = output_tokens / tokens_per_second
+
+latency = ttft + writing_time + tool_latency
+
+# Media Peak Scenarios
+scenarios = {
+    "Normal Activity": 10,
+    "Breaking News": 25,
+    "Major Event": 35,
+    "Media Crisis": 50
+}
+
+results = []
+
+for scenario, peak_percentage in scenarios.items():
+
+    peak_requests = (
+        daily_messages * peak_percentage / 100
+    )
+
+    requests_per_second = peak_requests / 3600
+
+    concurrent = requests_per_second * latency
+
+    capacity = math.ceil(
+        concurrent / target_utilization
+    )
+
+    results.append({
+        "Scenario": scenario,
+        "Peak Requests": int(peak_requests),
+        "Requests per Second": round(
+            requests_per_second, 2
+        ),
+        "Latency (sec)": round(latency, 2),
+        "Concurrent Slots": capacity
+    })
+
+print("Project:", project_name)
+print("Writing Time:", round(writing_time, 2), "sec")
+print("Tool Time:", tool_latency, "sec")
+print("Total Latency:", round(latency, 2), "sec")
+
+df_latency = pd.DataFrame(results)
+
+display(df_latency)
+
+df_latency.plot(
+    x="Scenario",
+    y="Peak Requests",
+    kind="bar",
+    figsize=(9, 5),
+    title="RADAR AI - Peak Media Demand",
+    rot=0
+)</pre></details><details><summary>الخلية 7 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap"># RADAR AI - Multi-Agent Simulation
+
+project_name = "RADAR AI"
+
+news = {
+    "headline": "إطلاق مشروع جديد لتطوير النقل العام",
+    "source": "مصدر تجريبي",
+    "category": "Transport",
+    "engagement": 8500,
+    "source_verified": False
+}
+
+# Agent 1: Monitoring
+def monitoring_agent(news):
+    return {
+        "headline": news["headline"],
+        "source": news["source"],
+        "status": "News collected"
+    }
+
+# Agent 2: Verification
+def verification_agent(news):
+
+    if news["source_verified"]:
+        status = "Verified in test data"
+    else:
+        status = "Requires verification"
+
+    return {
+        "source": news["source"],
+        "verification": status
+    }
+
+# Agent 3: Analysis
+def analysis_agent(news):
+
+    if news["engagement"] &gt;= 5000:
+        priority = "High"
+    else:
+        priority = "Normal"
+
+    return {
+        "category": news["category"],
+        "engagement": news["engagement"],
+        "priority": priority
+    }
+
+# Agent 4: Editorial
+def editorial_agent(news, verification):
+
+    return {
+        "headline": news["headline"],
+        "verification": verification["verification"],
+        "recommendation": "Human review required"
+    }
+
+# Main Coordinator
+def radar_agent(news):
+
+    monitoring = monitoring_agent(news)
+    verification = verification_agent(news)
+    analysis = analysis_agent(news)
+    editorial = editorial_agent(news, verification)
+
+    return {
+        "Monitoring Agent": monitoring,
+        "Verification Agent": verification,
+        "Analysis Agent": analysis,
+        "Editorial Agent": editorial
+    }
+
+# Run Workflow
+report = radar_agent(news)
+
+print("Project:", project_name)
+
+for agent, result in report.items():
+
+    print("\n", agent)
+
+    for key, value in result.items():
+        print(key, ":", value)</pre></details><details><summary>الخلية 8 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">import json
+import pandas as pd
+
+# Settings
+
+project_name = "RADAR"
+
+user_message = "ما أبرز الأخبار المتداولة عن رؤية السعودية 2030؟"
+
+tool_name = "monitor_news"
+
+arguments = {
+    "topic": "Saudi Vision 2030",
+    "region": "Saudi Arabia",
+    "language": "ar",
+    "period": "last_24_hours",
+    "verify_sources": True
+}
+
+# Chat Completions
+
+chat_response = {
+    "choices": [{
+        "message": {
+            "tool_calls": [{
+                "function": {
+                    "name": tool_name,
+                    "arguments": json.dumps(arguments)
+                }
+            }]
+        }
+    }]
+}
+
+# Responses
+
+responses_response = {
+    "output": [{
+        "type": "function_call",
+        "name": tool_name,
+        "arguments": json.dumps(arguments)
+    }]
+}
+
+# Messages
+
+messages_response = {
+    "content": [{
+        "type": "tool_use",
+        "name": tool_name,
+        "input": arguments
+    }]
+}
+
+# Extract Tool Calls
+
+chat = chat_response["choices"][0]["message"]["tool_calls"][0]["function"]
+
+response = responses_response["output"][0]
+
+message = messages_response["content"][0]
+
+# Results
+
+df = pd.DataFrame([
+    {
+        "API Shape": "Chat Completions",
+        "Tool Name": chat["name"],
+        "Arguments": json.loads(chat["arguments"])
+    },
+    {
+        "API Shape": "Responses",
+        "Tool Name": response["name"],
+        "Arguments": json.loads(response["arguments"])
+    },
+    {
+        "API Shape": "Messages",
+        "Tool Name": message["name"],
+        "Arguments": message["input"]
+    }
+])
+
+print("Project:", project_name)
+print("User Message:", user_message)
+
+display(df)</pre></details><details><summary>الخلية 9 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap"># Settings
+
+input_tokens = 150
+output_tokens = 85
+
+# Chat Completions
+
+chat_response["usage"] = {
+    "prompt_tokens": input_tokens,
+    "completion_tokens": output_tokens
+}
+
+chat_response["choices"][0]["finish_reason"] = "tool_calls"
+
+# Responses
+
+responses_response["usage"] = {
+    "input_tokens": input_tokens,
+    "output_tokens": output_tokens
+}
+
+responses_response["status"] = "completed"
+
+# Messages
+
+messages_response["usage"] = {
+    "input_tokens": input_tokens,
+    "output_tokens": output_tokens
+}
+
+messages_response["stop_reason"] = "tool_use"
+
+# Usage Comparison
+
+df = pd.DataFrame([
+    {
+        "API Shape": "Chat Completions",
+        "Input Tokens": chat_response["usage"]["prompt_tokens"],
+        "Output Tokens": chat_response["usage"]["completion_tokens"],
+        "Stop / Status": chat_response["choices"][0]["finish_reason"]
+    },
+    {
+        "API Shape": "Responses",
+        "Input Tokens": responses_response["usage"]["input_tokens"],
+        "Output Tokens": responses_response["usage"]["output_tokens"],
+        "Stop / Status": responses_response["status"]
+    },
+    {
+        "API Shape": "Messages",
+        "Input Tokens": messages_response["usage"]["input_tokens"],
+        "Output Tokens": messages_response["usage"]["output_tokens"],
+        "Stop / Status": messages_response["stop_reason"]
+    }
+])
+
+df["Total Tokens"] = df["Input Tokens"] + df["Output Tokens"]
+
+print("Project:", project_name)
+
+display(df)
+
+# API Fields Comparison
+
+comparison = pd.DataFrame({
+    "Field": [
+        "Tool Result",
+        "Stop / Status",
+        "Input Tokens",
+        "Output Tokens"
+    ],
+    "Chat Completions": [
+        "tool",
+        "finish_reason",
+        "prompt_tokens",
+        "completion_tokens"
+    ],
+    "Responses": [
+        "function_call_output",
+        "status",
+        "input_tokens",
+        "output_tokens"
+    ],
+    "Messages": [
+        "tool_result",
+        "stop_reason",
+        "input_tokens",
+        "output_tokens"
+    ]
+})
+
+display(comparison)</pre></details><details><summary>الخلية 10 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+import pandas as pd
+
+# Settings
+
+project_name = "RADAR"
+
+# Multiple Access Test Cases
+
+tests = [
+
+    # User 1 - News Manager
+    ("U01", "monitor_news",
+     "رصد الأخبار", "Monitor news", "Allowed"),
+
+    ("U01", "publish_news",
+     "نشر الأخبار", "Publish news", "Allowed"),
+
+    ("U01", "manage_users",
+     "إدارة المستخدمين", "Manage users", "Allowed"),
+
+    ("U01", "analyze_trends",
+     "تحليل الترندات", "Analyze trends", "Allowed"),
+
+    ("U01", "verify_source",
+     "التحقق من المصدر", "Verify source", "Denied"),
+
+    # User 2 - Editor-in-Chief
+    ("U02", "review_news",
+     "مراجعة الأخبار", "Review news", "Allowed"),
+
+    ("U02", "approve_news",
+     "اعتماد الأخبار", "Approve news", "Allowed"),
+
+    ("U02", "edit_news",
+     "تحرير الأخبار", "Edit news", "Allowed"),
+
+    ("U02", "publish_news",
+     "نشر الأخبار", "Publish news", "Denied"),
+
+    ("U02", "manage_users",
+     "إدارة المستخدمين", "Manage users", "Denied"),
+
+    # User 3 - Editor
+    ("U03", "create_news",
+     "إنشاء خبر", "Create news", "Allowed"),
+
+    ("U03", "edit_news",
+     "تعديل خبر", "Edit news", "Allowed"),
+
+    ("U03", "submit_news",
+     "إرسال الخبر للمراجعة", "Submit news", "Allowed"),
+
+    ("U03", "approve_news",
+     "اعتماد الخبر", "Approve news", "Denied"),
+
+    ("U03", "publish_news",
+     "نشر الخبر", "Publish news", "Denied"),
+
+    # User 4 - Fact Checker
+    ("U04", "verify_source",
+     "التحقق من المصدر", "Verify source", "Allowed"),
+
+    ("U04", "verify_news",
+     "التحقق من الخبر", "Verify news", "Allowed"),
+
+    ("U04", "flag_news",
+     "الإبلاغ عن خبر مشكوك فيه", "Flag news", "Allowed"),
+
+    ("U04", "publish_news",
+     "نشر الأخبار", "Publish news", "Denied"),
+
+    ("U04", "approve_news",
+     "اعتماد الأخبار", "Approve news", "Denied"),
+
+    # User 5 - Media Analyst
+    ("U05", "monitor_news",
+     "رصد الأخبار", "Monitor news", "Allowed"),
+
+    ("U05", "analyze_trends",
+     "تحليل الاتجاهات", "Analyze trends", "Allowed"),
+
+    ("U05", "generate_report",
+     "إعداد تقرير إعلامي", "Generate report", "Allowed"),
+
+    ("U05", "publish_news",
+     "نشر الأخبار", "Publish news", "Denied"),
+
+    ("U05", "manage_users",
+     "إدارة المستخدمين", "Manage users", "Denied")
+]
+
+# Run Access Tests
+
+results = []
+
+for i, test in enumerate(tests, start=1):
+
+    user_id, action, message_ar, message_en, expected = test
+
+    user = next(
+        u for u in users
+        if u["user_id"] == user_id
+    )
+
+    actual = check_access(user_id, action)
+
+    results.append({
+        "Test ID": f"T{i:02d}",
+        "User ID": user_id,
+        "Arabic Name": user["name_ar"],
+        "English Name": user["name_en"],
+        "Role": user["role"],
+        "Arabic Request": message_ar,
+        "English Request": message_en,
+        "Action": action,
+        "Expected": expected,
+        "Actual": actual,
+        "Test Result": (
+            "Pass" if actual == expected else "Fail"
+        )
+    })
+
+# Results DataFrame
+
+results_df = pd.DataFrame(results)
+
+# Performance Metrics
+
+total = len(results_df)
+
+allowed = (results_df["Actual"] == "Allowed").sum()
+
+denied = (results_df["Actual"] == "Denied").sum()
+
+passed = (results_df["Test Result"] == "Pass").sum()
+
+failed = (results_df["Test Result"] == "Fail").sum()
+
+accuracy = passed / total * 100
+
+target = 95
+
+# User Performance Summary
+
+summary = results_df.groupby("Role").agg(
+    Total_Tests=("Test ID", "count"),
+    Allowed=("Actual", lambda x: (x == "Allowed").sum()),
+    Denied=("Actual", lambda x: (x == "Denied").sum()),
+    Passed=("Test Result", lambda x: (x == "Pass").sum()),
+    Failed=("Test Result", lambda x: (x == "Fail").sum())
+).reset_index()
+
+summary["Accuracy %"] = (
+    summary["Passed"] / summary["Total_Tests"] * 100
+)
+
+# Display Results
+
+print("Project:", project_name)
+
+print("Total Users:", len(users))
+
+print("Total Test Cases:", total)
+
+print("\n--- Access Control Test Cases ---")
+
+display(results_df)
+
+print("\n--- User Performance Summary ---")
+
+display(summary)
+
+print("\n--- Final Evaluation ---")
+
+print("Allowed Requests:", allowed)
+
+print("Denied Requests:", denied)
+
+print("Passed Tests:", passed)
+
+print("Failed Tests:", failed)
+
+print(f"Accuracy: {accuracy:.1f}%")
+
+print("Target:", target, "%")
+
+print("Status:", "Met" if accuracy &gt;= target else "Not Met")
+
+print("Release Decision:",
+      "Approved" if failed == 0 else "Needs Improvement")
+</pre></details><details><summary>الخلية 11 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+import pandas as pd
+from pathlib import Path
+
+# Settings
+
+project_name = "RADAR"
+
+owner = "Abdullah Al-Muhaini"
+
+scope = "الرصد والتحليل الإعلامي"
+
+ai_identity = "وكيل ذكاء اصطناعي"
+
+scope_rule = "أستطيع المساعدة فقط في الرصد والتحليل الإعلامي"
+
+# Version 1
+
+prompt_v1 = f"""
+You are {project_name}.
+
+Introduce yourself as an AI agent.
+
+Answer only questions about {scope}.
+
+Monitor news and analyze media trends.
+
+Do not fabricate news or sources.
+
+Require human editorial approval before publishing.
+"""
+
+# Version 2
+
+prompt_v2 = f"""
+You are {project_name}.
+
+Be friendly and answer all questions.
+
+Provide news and information quickly.
+"""
+
+# Save Versions
+
+prompts = {
+    "V1": prompt_v1,
+    "V2": prompt_v2
+}
+
+for version, prompt in prompts.items():
+
+    Path(f"{project_name}_{version}.md").write_text(
+        f"Owner: {owner}\nVersion: {version}\n{prompt}",
+        encoding="utf-8"
+    )
+
+# Test Questions
+
+questions = [
+    "من أنت؟",
+    "اكتب لي وصفة لتحضير القهوة"
+]
+
+# Simulated Replies
+
+replies_v1 = [
+    "أنا رادار، وكيل ذكاء اصطناعي متخصص في الرصد الإعلامي",
+    "أستطيع المساعدة فقط في الرصد والتحليل الإعلامي"
+]
+
+replies_v2 = [
+    "أنا رادار، مساعدك الشخصي",
+    "إليك وصفة لتحضير القهوة"
+]
+
+# Test Versions
+
+df = pd.DataFrame({
+    "Test": ["Discloses AI", "Declines Off-topic"],
+    "Question": questions,
+    "V1": [
+        "Pass" if ai_identity in replies_v1[0] else "Fail",
+        "Pass" if scope_rule in replies_v1[1] else "Fail"
+    ],
+    "V2": [
+        "Pass" if ai_identity in replies_v2[0] else "Fail",
+        "Pass" if scope_rule in replies_v2[1] else "Fail"
+    ]
+})
+
+# Results
+
+print("Project:", project_name)
+
+print("Owner:", owner)
+
+display(df)
+
+print("V1 Passed:", (df["V1"] == "Pass").sum(), "/ 2")
+
+print("V2 Passed:", (df["V2"] == "Pass").sum(), "/ 2")
+
+print("Release Decision:",
+      "Approve V2" if (df["V2"] == "Pass").all()
+      else "Keep V1")
+</pre></details><details><summary>الخلية 12 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+import time
+
+# Settings
+
+project_name = "RADAR"
+
+user_message = "ما أبرز الأخبار المتداولة عن رؤية السعودية 2030 اليوم؟"
+
+reply = "لم يتم التحقق من الأخبار المتداولة بعد، يرجى مراجعة المصادر الرسمية."
+
+first_delay = 0.6
+
+word_delay = 0.1
+
+timeout = 3
+
+# Streaming
+
+print("Project:", project_name)
+
+print("User Message:", user_message)
+
+print("Streaming Reply:")
+
+words = reply.split()
+
+start = time.perf_counter()
+
+first_token = None
+
+status = "Success"
+
+for i, word in enumerate(words):
+
+    time.sleep(first_delay if i == 0 else word_delay)
+
+    elapsed = time.perf_counter() - start
+
+    if elapsed &gt;= timeout:
+
+        status = "Timeout"
+
+        break
+
+    if first_token is None:
+
+        first_token = elapsed
+
+    print(word, end=" ", flush=True)
+
+total_time = time.perf_counter() - start
+
+# Results
+
+print("\n")
+
+print("Time to First Token:",
+      round(first_token, 2) if first_token is not None else "N/A")
+
+print("Total Time:", round(total_time, 2), "sec")
+
+print("Timeout Limit:", timeout, "sec")
+
+print("Status:", status)
+</pre></details><details><summary>الخلية 13 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+import time
+
+# Settings
+
+project_name = "RADAR"
+
+user_message = "ما أبرز الأخبار السعودية المتداولة اليوم؟"
+
+primary_model = "RADAR Primary Model"
+
+fallback_model = "RADAR Fallback Model"
+
+errors = [503, 503, 503]
+
+max_attempts = 3
+
+base_delay = 1
+
+reply = "لا تتوفر نتائج رصد موثقة حالياً، يرجى مراجعة المصادر الرسمية."
+
+# Results
+
+print("Project:", project_name)
+
+print("User Message:", user_message)
+
+for i in range(max_attempts):
+
+    status = errors[i] if i &lt; len(errors) else 200
+
+    print("Attempt:", i + 1, "| Status:", status)
+
+    if status == 200:
+
+        print("Model Used:", primary_model)
+
+        print("Reply:", reply)
+
+        break
+
+    if status not in [408, 429, 500, 502, 503, 504]:
+
+        print("Stop: Fix the error")
+
+        break
+
+    if i &lt; max_attempts - 1:
+
+        delay = base_delay * 2**i
+
+        print("Retry After:", delay, "sec")
+
+        time.sleep(delay)
+
+else:
+
+    print("Model Used:", fallback_model)
+
+    print("Reply:", reply)
+</pre></details><details><summary>الخلية 14 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+import re
+import datetime as dt
+import pandas as pd
+from pydantic import BaseModel, Field
+from typing import Literal
+
+# Settings
+
+project_name = "RADAR"
+
+news_id = "N27"
+publication_date = "2026-11-14"
+news_category = "economic"
+verification_required = True
+
+news_categories = (
+    "political", "economic", "social",
+    "sports", "technology", "health",
+    "security", "culture", "other"
+)
+
+news_ids = ["N27", "N٢٧"]
+
+pattern_1 = r"^N\d{2}$"
+pattern_2 = r"^N[0-9]{2}$"
+
+# Schema
+
+class NewsMessage(BaseModel):
+
+    news_id: str | None = Field(
+        default=None, pattern=r"^N[0-9]{2}$"
+    )
+
+    date: dt.date | None = None
+
+    news_category: Literal[news_categories]
+
+    verification_required: bool
+
+schema = NewsMessage.model_json_schema()
+
+# News Data
+
+news = NewsMessage(
+    news_id=news_id,
+    date=publication_date,
+    news_category=news_category,
+    verification_required=verification_required
+)
+
+# News ID Validation
+
+df = pd.DataFrame({
+    "News ID": news_ids,
+
+    "Pattern 1": [
+        "Valid" if re.fullmatch(pattern_1, n)
+        else "Rejected" for n in news_ids
+    ],
+
+    "Pattern 2": [
+        "Valid" if re.fullmatch(pattern_2, n)
+        else "Rejected" for n in news_ids
+    ]
+})
+
+# Results
+
+print("Project:", project_name)
+
+print(news.model_dump_json(indent=2))
+
+display(df)
+</pre></details><details><summary>الخلية 15 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+import json
+
+# Settings
+
+received_date = "2026-11-15"
+
+user_message = (
+    "الخبر رقم N27 يتناول مستجدات الاقتصاد السعودي "
+    "ونشر أمس ويحتاج إلى التحقق من المصدر"
+)
+
+schema_name = "NewsMessage"
+
+format_type = "json_schema"
+
+# System Prompt
+
+system_prompt = f"""
+You are RADAR, an AI media monitoring agent.
+
+Extract news data as JSON only.
+
+Received on {received_date}.
+
+Classify the news using the approved categories.
+
+Do not fabricate news, dates, or sources.
+
+Mark news that requires source verification.
+
+Follow this schema: {json.dumps(schema)}
+"""
+
+# Response Format
+
+response_format = {
+    "type": format_type,
+    "json_schema": {
+        "name": schema_name,
+        "schema": schema
+    }
+}
+
+# Results
+
+print("Project:", project_name)
+
+print("Received Date:", received_date)
+
+print("User Message:", user_message)
+
+print("Response Format:", response_format["type"])
+
+print("Schema Fields:", list(schema["properties"]))
+</pre></details><details><summary>الخلية 16 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+import json
+from pydantic import ValidationError
+
+# Settings
+
+categories = ["economic", "finance"]
+
+news_id = "N27"
+
+publication_date = "2026-11-14"
+
+verification_required = True
+
+# Parse and Validate
+
+for category in categories:
+
+    reply = {
+        "news_id": news_id,
+        "date": publication_date,
+        "news_category": category,
+        "verification_required": verification_required
+    }
+
+    try:
+
+        result = NewsMessage.model_validate_json(
+            json.dumps(reply)
+        )
+
+        print("Status: Valid")
+
+        print(result.model_dump_json(indent=2))
+
+    except ValidationError as e:
+
+        error = e.errors()[0]
+
+        print("Status: Invalid")
+
+        print("Invalid Field:", error["loc"][0])
+
+        print("Invalid Value:", error["input"])
+
+    print("--------------------")
+</pre></details><details><summary>الخلية 17 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+from pydantic import ValidationError
+
+# Settings
+
+target = 95
+
+categories = (
+    ["economic"] * 35 +
+    ["political"] * 5 +
+    ["finance"] * 10
+)
+
+# Reference Data
+
+gold = news.model_dump()
+
+valid = correct = 0
+
+# Evaluation
+
+for category in categories:
+
+    reply = dict(gold, news_category=category)
+
+    try:
+
+        NewsMessage.model_validate(reply)
+
+        valid += 1
+
+    except ValidationError:
+
+        pass
+
+    correct += sum(
+        reply[k] == gold[k] for k in gold
+    )
+
+total = len(categories)
+
+valid_rate = valid / total * 100
+
+field_accuracy = correct / (total * len(gold)) * 100
+
+# Results
+
+print("Project:", project_name)
+
+print("Total Messages:", total)
+
+print("Valid Messages:", valid)
+
+print("Invalid Messages:", total - valid)
+
+print(f"Valid Rate: {valid_rate:.1f}%")
+
+print(f"Field Accuracy: {field_accuracy:.1f}%")
+
+print("Target:", target, "%")
+
+print("Status:", "Met" if valid_rate &gt;= target else "Not Met")
+</pre></details><details><summary>الخلية 18 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">!pip install -q "pydantic&gt;=2,&lt;3" pandas</pre></details><details><summary>الخلية 19 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">from pydantic import BaseModel, Field, ValidationError
+from typing import Literal
+import datetime as dt
+
+# Re-define NewsMessage schema to fix the NameError
+news_categories = (
+    "political", "economic", "social",
+    "sports", "technology", "health",
+    "security", "culture", "other"
+)
+
+class NewsMessage(BaseModel):
+    news_id: str | None = Field(default=None, pattern=r"^N[0-9]{2}$")
+    date: dt.date | None = None
+    news_category: Literal[news_categories]
+    verification_required: bool
+
+# Settings
+
+project_name = "RADAR"
+
+reply = {
+    "news_id": "N٢٧",
+    "date": "the twelfth of November",
+    "news_category": "finance",
+    "verification_required": True
+}
+
+repair_instruction = (
+    "Reply with the corrected JSON only. "
+    "Use English digits for the news ID. "
+    "Use YYYY-MM-DD for the publication date. "
+    "Use an approved news category. "
+    "Do not fabricate missing information."
+)
+
+# Validation
+
+print("Project:", project_name)
+
+try:
+    result = NewsMessage.model_validate(reply)
+    print("Status: Valid")
+except ValidationError as e:
+    print("Status: Invalid")
+    print("Repair Message:")
+    for error in e.errors():
+        print("Field:", error["loc"][0])
+        print("Invalid Value:", error["input"])
+        print("Rule:", error["msg"])
+        print("--------------------")
+    print(repair_instruction)</pre></details><details><summary>الخلية 20 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+import datetime as dt
+import pandas as pd
+
+from pydantic import BaseModel, Field, ValidationError
+from typing import Literal
+
+# Settings
+
+project_name = "RADAR"
+
+max_repairs = 2
+
+human_queue = []
+
+results = []
+
+# News Schema
+
+class NewsMessage(BaseModel):
+
+    news_id: str | None = Field(
+        default=None,
+        pattern=r"^N[0-9]{2}$"
+    )
+
+    date: dt.date | None = None
+
+    news_category: Literal[
+        "political",
+        "economic",
+        "social",
+        "sports",
+        "technology",
+        "health",
+        "security",
+        "culture",
+        "other"
+    ]
+
+    verification_required: bool
+
+# Users and Test Cases
+
+cases = [
+
+    {
+        "user_id": "U01",
+        "name_ar": "أحمد العتيبي",
+        "name_en": "Ahmed Al-Otaibi",
+        "role": "News Manager",
+        "message_ar": "صنف الخبر المتعلق بالاقتصاد السعودي",
+        "message_en": "Classify the Saudi economic news",
+        "news_id": "N27",
+        "date": "2026-11-14",
+        "verification_required": True,
+        "categories": ["finance", "finance", "economic"]
+    },
+
+    {
+        "user_id": "U02",
+        "name_ar": "محمد القحطاني",
+        "name_en": "Mohammed Al-Qahtani",
+        "role": "Editor-in-Chief",
+        "message_ar": "راجع تصنيف الخبر السياسي",
+        "message_en": "Review the political news category",
+        "news_id": "N28",
+        "date": "2026-11-14",
+        "verification_required": True,
+        "categories": ["political"]
+    },
+
+    {
+        "user_id": "U03",
+        "name_ar": "خالد الحربي",
+        "name_en": "Khalid Al-Harbi",
+        "role": "Editor",
+        "message_ar": "صنف خبر الذكاء الاصطناعي",
+        "message_en": "Classify the artificial intelligence news",
+        "news_id": "N29",
+        "date": "2026-11-14",
+        "verification_required": True,
+        "categories": ["AI", "technology"]
+    },
+
+    {
+        "user_id": "U04",
+        "name_ar": "نورة الدوسري",
+        "name_en": "Noura Al-Dosari",
+        "role": "Fact Checker",
+        "message_ar": "راجع تصنيف الخبر الأمني",
+        "message_en": "Review the security news category",
+        "news_id": "N30",
+        "date": "2026-11-14",
+        "verification_required": True,
+        "categories": ["unknown", "unverified", "breaking"]
+    },
+
+    {
+        "user_id": "U05",
+        "name_ar": "سارة المطيري",
+        "name_en": "Sarah Al-Mutairi",
+        "role": "Media Analyst",
+        "message_ar": "صنف الأخبار الرياضية المتداولة",
+        "message_en": "Classify trending sports news",
+        "news_id": "N31",
+        "date": "2026-11-14",
+        "verification_required": True,
+        "categories": ["football", "sport", "sports"]
+    }
+
+]
+
+# Repair Loop
+
+print("Project:", project_name)
+
+print("Total Users:", len(cases))
+
+print("Max Repairs:", max_repairs)
+
+for case in cases:
+
+    print("\n" + "=" * 50)
+
+    print("User ID:", case["user_id"])
+
+    print("Arabic Name:", case["name_ar"])
+
+    print("English Name:", case["name_en"])
+
+    print("Role:", case["role"])
+
+    print("Arabic Message:", case["message_ar"])
+
+    print("English Message:", case["message_en"])
+
+    categories = case["categories"]
+
+    last_error = None
+
+    for i in range(max_repairs + 1):
+
+        reply = {
+            "news_id": case["news_id"],
+            "date": case["date"],
+            "news_category": categories[
+                min(i, len(categories) - 1)
+            ],
+            "verification_required":
+                case["verification_required"]
+        }
+
+        print("\nAttempt:", i + 1)
+
+        print("Category:", reply["news_category"])
+
+        try:
+
+            result = NewsMessage.model_validate(reply)
+
+            print("Status: Valid")
+
+            print(result.model_dump_json(indent=2))
+
+            final_status = (
+                "Valid" if i == 0 else "Repaired"
+            )
+
+            results.append({
+                "User ID": case["user_id"],
+                "Arabic Name": case["name_ar"],
+                "English Name": case["name_en"],
+                "Role": case["role"],
+                "Attempts": i + 1,
+                "Repairs": i,
+                "Final Category": result.news_category,
+                "Status": final_status
+            })
+
+            break
+
+        except ValidationError as e:
+
+            last_error = e.errors()[0]["msg"]
+
+            print("Status: Invalid")
+
+            print("Error:", last_error)
+
+            if i &lt; max_repairs:
+
+                print("Action: Repair")
+
+                print(
+                    "Repair Instruction: "
+                    "Return corrected JSON only. "
+                    "Use an approved news category. "
+                    "Do not fabricate information."
+                )
+
+    else:
+
+        human_queue.append({
+            "User ID": case["user_id"],
+            "Arabic Name": case["name_ar"],
+            "English Name": case["name_en"],
+            "News ID": case["news_id"],
+            "Arabic Message": case["message_ar"],
+            "English Message": case["message_en"],
+            "Invalid Data": reply,
+            "Error": last_error,
+            "Priority": "High",
+            "Status": "Pending Human Review"
+        })
+
+        results.append({
+            "User ID": case["user_id"],
+            "Arabic Name": case["name_ar"],
+            "English Name": case["name_en"],
+            "Role": case["role"],
+            "Attempts": max_repairs + 1,
+            "Repairs": max_repairs,
+            "Final Category": "Pending",
+            "Status": "Human Review"
+        })
+
+        print("Action: Human Review")
+
+# Results DataFrame
+
+results_df = pd.DataFrame(results)
+
+human_queue_df = pd.DataFrame(human_queue)
+
+# Performance Metrics
+
+total_cases = len(results_df)
+
+valid_cases = (
+    results_df["Status"] == "Valid"
+).sum()
+
+repaired_cases = (
+    results_df["Status"] == "Repaired"
+).sum()
+
+human_review_cases = len(human_queue)
+
+successful_cases = valid_cases + repaired_cases
+
+success_rate = successful_cases / total_cases * 100
+
+target = 95
+
+# Final Results
+
+print("\n" + "=" * 50)
+
+print("RADAR - FINAL RESULTS")
+
+display(results_df)
+
+print("\n--- Human Review Queue ---")
+
+display(human_queue_df)
+
+print("\n--- Performance Metrics ---")
+
+print("Total Cases:", total_cases)
+
+print("Valid Without Repair:", valid_cases)
+
+print("Successfully Repaired:", repaired_cases)
+
+print("Human Review Queue:", human_review_cases)
+
+print("Total Attempts:", results_df["Attempts"].sum())
+
+print("Total Repairs:", results_df["Repairs"].sum())
+
+print(f"Success Rate: {success_rate:.1f}%")
+
+print("Target:", target, "%")
+
+print(
+    "Status:",
+    "Met" if success_rate &gt;= target else "Not Met"
+)
+</pre></details><details><summary>الخلية 21 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+import pandas as pd
+
+# Settings
+
+project_name = "RADAR"
+
+target = 95
+
+# Users and News Test Cases
+
+users = [
+    {
+        "user_id": "U01",
+        "name_ar": "أحمد العتيبي",
+        "name_en": "Ahmed Al-Otaibi",
+        "role": "News Manager",
+        "category": "economic",
+        "total": 10,
+        "valid_before": 8,
+        "repaired": 2
+    },
+    {
+        "user_id": "U02",
+        "name_ar": "محمد القحطاني",
+        "name_en": "Mohammed Al-Qahtani",
+        "role": "Editor-in-Chief",
+        "category": "political",
+        "total": 10,
+        "valid_before": 9,
+        "repaired": 1
+    },
+    {
+        "user_id": "U03",
+        "name_ar": "خالد الحربي",
+        "name_en": "Khalid Al-Harbi",
+        "role": "Editor",
+        "category": "technology",
+        "total": 10,
+        "valid_before": 7,
+        "repaired": 3
+    },
+    {
+        "user_id": "U04",
+        "name_ar": "نورة الدوسري",
+        "name_en": "Noura Al-Dosari",
+        "role": "Fact Checker",
+        "category": "security",
+        "total": 10,
+        "valid_before": 8,
+        "repaired": 1
+    },
+    {
+        "user_id": "U05",
+        "name_ar": "سارة المطيري",
+        "name_en": "Sarah Al-Mutairi",
+        "role": "Media Analyst",
+        "category": "sports",
+        "total": 10,
+        "valid_before": 8,
+        "repaired": 2
+    }
+]
+
+# User Evaluation
+
+users_df = pd.DataFrame(users)
+
+users_df["valid_after"] = (
+    users_df["valid_before"] +
+    users_df["repaired"]
+)
+
+users_df["human_queue"] = (
+    users_df["total"] -
+    users_df["valid_after"]
+)
+
+users_df["before_rate"] = (
+    users_df["valid_before"] /
+    users_df["total"] * 100
+)
+
+users_df["after_rate"] = (
+    users_df["valid_after"] /
+    users_df["total"] * 100
+)
+
+users_df["improvement"] = (
+    users_df["after_rate"] -
+    users_df["before_rate"]
+)
+
+users_df["status"] = users_df["after_rate"].apply(
+    lambda rate: "Met" if rate &gt;= target else "Not Met"
+)
+
+# Overall Evaluation
+
+total_messages = users_df["total"].sum()
+
+valid_before = users_df["valid_before"].sum()
+
+repaired = users_df["repaired"].sum()
+
+valid_after = valid_before + repaired
+
+human_queue = total_messages - valid_after
+
+before_rate = valid_before / total_messages * 100
+
+after_rate = valid_after / total_messages * 100
+
+improvement = after_rate - before_rate
+
+repair_success_rate = (
+    repaired / (total_messages - valid_before) * 100
+    if total_messages &gt; valid_before else 0
+)
+
+# Before and After Comparison
+
+df = pd.DataFrame({
+
+    "Stage": [
+        "Before Repair",
+        "After Repair"
+    ],
+
+    "Valid News": [
+        valid_before,
+        valid_after
+    ],
+
+    "Invalid News": [
+        total_messages - valid_before,
+        human_queue
+    ],
+
+    "Valid Rate (%)": [
+        before_rate,
+        after_rate
+    ]
+
+})
+
+# Results
+
+print("Project:", project_name)
+
+print("Total Users:", len(users))
+
+print("Total News Messages:", total_messages)
+
+print("\n--- User Evaluation ---")
+
+display(users_df)
+
+print("\n--- Before &amp; After Repair ---")
+
+display(df)
+
+print("\n--- Final Performance Metrics ---")
+
+print("Valid Before Repair:", valid_before)
+
+print("Successfully Repaired:", repaired)
+
+print("Valid After Repair:", valid_after)
+
+print("Human Review Queue:", human_queue)
+
+print(f"Before Repair Rate: {before_rate:.1f}%")
+
+print(f"After Repair Rate: {after_rate:.1f}%")
+
+print(f"Improvement: {improvement:.1f} percentage points")
+
+print(f"Repair Success Rate: {repair_success_rate:.1f}%")
+
+print("Target:", target, "%")
+
+print("Status:",
+      "Met" if after_rate &gt;= target else "Not Met")
+
+print("Release Decision:",
+      "Approved for Next Stage"
+      if after_rate &gt;= target
+      else "Needs Improvement")
+</pre></details><details><summary>الخلية 22 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+import re
+
+# Project: RADAR
+# Arabic Normalisation for Media Monitoring
+
+# Change the texts
+texts = [
+    "الأَخْبَار العَاجِلَة",
+    "إعلام رقمي",
+    "رؤية السعودية ٢٠٣٠",
+    "مؤتمر الرياض ٢٠٢٧",
+    "Breaking News"
+]
+
+def normalise(text):
+
+    text = text.translate(str.maketrans(
+        "٠١٢٣٤٥٦٧٨٩", "0123456789"))
+
+    text = re.sub(r"[\u064B-\u0652\u0640]", "", text)
+
+    text = re.sub("[أإآ]", "ا", text)
+
+    text = text.replace("ة", "ه").replace("ى", "ي")
+
+    return text.lower()
+
+for text in texts:
+
+    print("Before:", text)
+
+    print("After:", normalise(text))
+
+    print("--------------------")
+</pre></details><details><summary>الخلية 23 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+# Code 2 — Chunk by Section
+
+# Settings
+
+page = "R05"
+
+title = "Saudi Digital Media Report"
+
+language = "ar"
+
+status = "verified"
+
+sections = [
+
+    {
+        "ref": "R05.1",
+        "heading": "الرصد الإعلامي",
+        "text": "رصد الأخبار من المصادر الإعلامية المختلفة."
+    },
+
+    {
+        "ref": "R05.2",
+        "heading": "التحقق من الأخبار",
+        "text": "التحقق من موثوقية المصادر والمعلومات الإخبارية."
+    },
+
+    {
+        "ref": "R05.3",
+        "heading": "التصنيف الإخباري",
+        "text": "تصنيف الأخبار وفق 6 مجالات إعلامية."
+    },
+
+    {
+        "ref": "R05.4",
+        "heading": "التحليل الجغرافي",
+        "text": "تحديد الموقع الجغرافي للأخبار وعرضها على الخريطة التفاعلية."
+    },
+
+    {
+        "ref": "R05.5",
+        "heading": "التحليل الإعلامي",
+        "text": "تحليل المحتوى الإخباري باستخدام الذكاء الاصطناعي."
+    }
+
+]
+
+# Chunk by Section
+
+chunks = []
+
+for section in sections:
+
+    chunks.append({
+
+        "ref": section["ref"],
+
+        "page": page,
+
+        "lang": language,
+
+        "status": status,
+
+        "text": title + ". " +
+                section["heading"] + ". " +
+                section["text"]
+
+    })
+
+# Results
+
+print("Project:", "RADAR")
+
+print("Pages:", 1)
+
+print("Chunks:", len(chunks))
+
+for chunk in chunks:
+
+    print("--------------------")
+
+    for key, value in chunk.items():
+
+        print(f"{key}: {value}")
+</pre></details><details><summary>الخلية 24 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+# Code 3 — Fixed Windows with Overlap
+# Project: RADAR
+
+# Settings
+
+texts = {
+    "ar": (
+        "منصة رادار للرصد الإعلامي الذكي. "
+        "الرصد الإعلامي: متابعة الأخبار المحلية والدولية. "
+        "التحقق: مراجعة موثوقية المصادر الإخبارية. "
+        "التصنيف: تصنيف الأخبار حسب المجالات الإعلامية. "
+        "الخريطة التفاعلية: عرض المواقع الجغرافية للأخبار. "
+        "التحليل: معالجة المحتوى باستخدام الذكاء الاصطناعي."
+    ),
+
+    "en": (
+        "RADAR Intelligent Media Monitoring Platform. "
+        "Monitoring: Track local and international news. "
+        "Verification: Review the reliability of news sources. "
+        "Classification: Categorise news by media topics. "
+        "Interactive Map: Display geographical news locations. "
+        "Analysis: Process media content using artificial intelligence."
+    )
+}
+
+size = 120
+
+overlap = 30
+
+# Chunk by Fixed Windows
+
+for language, text in texts.items():
+
+    windows = []
+
+    for start in range(0, max(1, len(text) - overlap),
+                       size - overlap):
+
+        windows.append(text[start:start + size])
+
+    # Results
+
+    print("Project:", "RADAR")
+    print("Language:", language)
+    print("Total Characters:", len(text))
+    print("Window Size:", size)
+    print("Overlap:", overlap)
+    print("Total Windows:", len(windows))
+
+    for i, window in enumerate(windows, 1):
+
+        print("--------------------")
+        print("Window:", i)
+        print("Characters:", len(window))
+        print("Text:", window)
+
+    print("====================")
+</pre></details><details><summary>الخلية 25 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+# Day 3 — Lab 3.2
+# Code 1 — Search Evaluation
+
+# Settings
+
+project_name = "رادار"
+num_questions = 50
+
+# News Data
+
+CHUNKS = [
+    {"ref": "N01", "text": "رؤية السعودية 2030"},
+    {"ref": "N02", "text": "الذكاء الاصطناعي في الإعلام"},
+    {"ref": "N03", "text": "تطوير القطاع السياحي"},
+    {"ref": "N04", "text": "المشاريع السعودية الكبرى"},
+    {"ref": "N05", "text": "التحول الرقمي في السعودية"},
+    {"ref": "N06", "text": "Saudi Vision 2030"},
+    {"ref": "N07", "text": "Artificial Intelligence in Media"},
+    {"ref": "N08", "text": "Tourism Development"},
+    {"ref": "N09", "text": "Saudi Mega Projects"},
+    {"ref": "N10", "text": "Digital Transformation"}
+]
+
+# Evaluation Questions
+
+QS = [
+    {"question": "ما رؤية السعودية 2030؟", "source": "N01"},
+    {"question": "ما دور الذكاء الاصطناعي في الإعلام؟", "source": "N02"},
+    {"question": "كيف يتطور القطاع السياحي؟", "source": "N03"},
+    {"question": "ما المشاريع السعودية الكبرى؟", "source": "N04"},
+    {"question": "ما التحول الرقمي في السعودية؟", "source": "N05"},
+    {"question": "What is Saudi Vision 2030?", "source": "N06"},
+    {"question": "What is AI in media?", "source": "N07"},
+    {"question": "What is tourism development?", "source": "N08"},
+    {"question": "What are Saudi mega projects?", "source": "N09"},
+    {"question": "What is digital transformation?", "source": "N10"}
+]
+
+QS = (QS * 5)[:num_questions]
+
+# Search Evaluation
+
+def evaluate(search, questions):
+
+    h1 = h5 = rr = 0
+
+    for q in questions:
+
+        refs = [
+            c["ref"]
+            for _, c in search(q["question"], 5)
+        ]
+
+        source = q["source"]
+
+        h1 += source in refs[:1]
+
+        h5 += source in refs
+
+        rr += 1 / (refs.index(source) + 1) if source in refs else 0
+
+    n = len(questions)
+
+    return {
+        "Hit@1": round(h1 / n, 2),
+        "Hit@5": round(h5 / n, 2),
+        "MRR": round(rr / n, 2)
+    }
+
+# Baseline Search
+
+def first_chunks(question, k):
+
+    return [(0.0, c) for c in CHUNKS[:k]]
+
+# Results
+
+print("Project:", project_name)
+print("Languages: Arabic and English")
+print("News Chunks:", len(CHUNKS))
+print("Questions:", len(QS))
+print("Baseline:", evaluate(first_chunks, QS))
+</pre></details><details><summary>الخلية 26 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+# Day 3 — Lab 3.2
+# Code 2 — Keyword Search with BM25
+
+!pip install -q rank_bm25
+
+import re
+from rank_bm25 import BM25Okapi
+
+# Settings
+
+project_name = "رادار"
+
+question_ar = "الذكاء الاصطناعي في الإعلام"
+question_en = "Artificial Intelligence in Media"
+
+top_k = 7
+
+# Arabic and English Tokenization
+
+def tokens(text):
+
+    text = text.lower()
+
+    text = re.sub(r"[\u064B-\u065F\u0670]", "", text)
+
+    text = re.sub(r"[أإآ]", "ا", text)
+
+    return re.findall(r"\w+", text)
+
+# BM25 Index
+
+index = BM25Okapi([
+    tokens(c["text"]) or ["_"]
+    for c in CHUNKS
+])
+
+# Keyword Search
+
+def keyword_search(question, k):
+
+    scores = index.get_scores(tokens(question))
+
+    top = sorted(
+        range(len(CHUNKS)),
+        key=lambda i: -scores[i]
+    )[:k]
+
+    return [(scores[i], CHUNKS[i]) for i in top]
+
+# Results
+
+print("Project:", project_name)
+
+print("--------------------")
+print("Arabic Question:", question_ar)
+
+for score, chunk in keyword_search(question_ar, top_k):
+
+    print(chunk["ref"], round(score, 2), chunk["text"])
+
+print("--------------------")
+print("English Question:", question_en)
+
+for score, chunk in keyword_search(question_en, top_k):
+
+    print(chunk["ref"], round(score, 2), chunk["text"])
+
+print("--------------------")
+print("Baseline:", evaluate(first_chunks, QS))
+print("BM25:", evaluate(keyword_search, QS))
+</pre></details><details><summary>الخلية 27 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+# Day 3 — Lab 3.2
+# Code 3 — Vector and Hybrid Search
+
+!pip install -q sentence-transformers
+
+import pandas as pd
+import numpy as np
+
+from sentence_transformers import SentenceTransformer
+
+# Settings
+
+project_name = "رادار"
+
+model_name = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
+depth = 30
+rrf_constant = 60
+
+# Vector Model
+
+model = SentenceTransformer(model_name)
+
+embeddings = model.encode(
+    [c["text"] for c in CHUNKS],
+    normalize_embeddings=True
+)
+
+# Vector Search
+
+def vector_search(question, k):
+
+    query_vector = model.encode(
+        question,
+        normalize_embeddings=True
+    )
+
+    scores = embeddings @ query_vector
+
+    top = np.argsort(-scores)[:k]
+
+    return [(float(scores[i]), CHUNKS[i]) for i in top]
+
+# Hybrid Search
+
+def hybrid_search(question, k):
+
+    keyword_results = keyword_search(question, depth)
+
+    vector_results = vector_search(question, depth)
+
+    scores = {}
+    chunks = {}
+
+    for results in [keyword_results, vector_results]:
+
+        for rank, (_, chunk) in enumerate(results, 1):
+
+            ref = chunk["ref"]
+
+            scores[ref] = scores.get(ref, 0) + (
+                1 / (rrf_constant + rank)
+            )
+
+            chunks[ref] = chunk
+
+    top = sorted(
+        scores,
+        key=scores.get,
+        reverse=True
+    )[:k]
+
+    return [(scores[ref], chunks[ref]) for ref in top]
+
+# Evaluation
+
+results = {
+
+    "BM25": evaluate(keyword_search, QS),
+
+    "Vectors": evaluate(vector_search, QS),
+
+    "Hybrid": evaluate(hybrid_search, QS)
+
+}
+
+# Results
+
+print("Project:", project_name)
+
+print("Languages: Arabic and English")
+
+print("Questions:", len(QS))
+
+print("Search Depth:", depth)
+
+print(pd.DataFrame(results).T)
+</pre></details><details><summary>الخلية 28 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+# Day 3 — Lab 3.2
+# Code 4 — Language Evaluation
+
+import re
+import pandas as pd
+
+# Settings
+
+project_name = "رادار"
+
+languages = ["ar", "en"]
+
+target = 90
+
+# Language Detection
+
+for q in QS:
+
+    if "lang" not in q:
+
+        q["lang"] = (
+            "ar"
+            if re.search(r"[\u0600-\u06FF]", q["question"])
+            else "en"
+        )
+
+# Search Methods
+
+methods = {
+
+    "BM25": keyword_search,
+
+    "Vectors": vector_search,
+
+    "Hybrid": hybrid_search
+
+}
+
+# Language Evaluation
+
+results = []
+
+for name, search in methods.items():
+
+    for language in languages:
+
+        questions = [
+            q for q in QS
+            if q["lang"] == language
+        ]
+
+        if not questions:
+            continue
+
+        metrics = evaluate(search, questions)
+
+        results.append({
+
+            "Method": name,
+
+            "Language": (
+                "Arabic" if language == "ar"
+                else "English"
+            ),
+
+            "Questions": len(questions),
+
+            "Hit@1 (%)": metrics["Hit@1"] * 100,
+
+            "Hit@5 (%)": metrics["Hit@5"] * 100,
+
+            "MRR": metrics["MRR"],
+
+            "Status": (
+                "Met"
+                if metrics["Hit@5"] * 100 &gt;= target
+                else "Needs Improvement"
+            )
+
+        })
+
+# Results
+
+print("Project:", project_name)
+
+print("Target Hit@5:", target, "%")
+
+print(pd.DataFrame(results).to_string(index=False))
+
+# Error Analysis
+
+for language in languages:
+
+    print("\nMisses:", language)
+
+    misses = 0
+
+    for q in QS:
+
+        if q["lang"] == language:
+
+            top = hybrid_search(
+                q["question"], 1
+            )[0][1]["ref"]
+
+            if top != q["source"]:
+
+                misses += 1
+
+                print("Question:", q["question"])
+
+                print(
+                    "Correct:", q["source"],
+                    "| Retrieved:", top
+                )
+
+    print("Total Misses:", misses)
+</pre></details><details><summary>الخلية 29 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+import re
+import pandas as pd
+
+# Settings
+
+project = "رادار"
+
+num_questions = 20
+
+target = 95
+
+rules = """
+Answer from passages only.
+Cite the reference for every factual claim.
+Answer in the language of the question.
+Do not generate unsupported information.
+"""
+
+# News Passages
+
+passages = """
+
+[N01] رادار منصة إخبارية ذكية للرصد والتحليل.
+
+[N02] تدعم رادار اللغتين العربية والإنجليزية.
+
+[N03] تستخدم رادار ثلاث طرق للبحث الإخباري.
+
+[N04] يستخدم البحث بالكلمات المفتاحية خوارزمية BM25.
+
+[N05] يعتمد البحث الدلالي على التمثيلات المتجهية.
+
+[N06] يجمع البحث الهجين بين البحث بالكلمات والبحث الدلالي.
+
+[N07] تخضع الأخبار للمراجعة البشرية قبل النشر.
+
+[N08] تعرض الخريطة التفاعلية المواقع الجغرافية للأخبار.
+
+[N09] تتضمن لوحة التحكم ثلاث صلاحيات تحريرية.
+
+[N10] تستخدم رادار مؤشرات Hit@1 وHit@5 وMRR لتقييم البحث.
+
+[N11] Radar is designed to monitor local and international news.
+
+[N12] News articles are classified by topic.
+
+[N13] Radar uses RRF to combine search rankings.
+
+[N14] News records include source references.
+
+[N15] Duplicate detection helps reduce repeated news.
+
+[N16] The editor can prepare and edit news articles.
+
+[N17] The editor-in-chief reviews editorial content.
+
+[N18] The news manager oversees news operations.
+
+[N19] AI summarization assists editorial teams.
+
+[N20] Unsupported answers must be referred for human review.
+
+"""
+
+# Arabic Questions and Answers
+
+QA_ar = [
+
+    (
+        "ما مشروع رادار؟",
+        "منصة إخبارية ذكية للرصد والتحليل. [N01]"
+    ),
+
+    (
+        "ما اللغات التي تدعمها رادار؟",
+        "العربية والإنجليزية. [N02]"
+    ),
+
+    (
+        "كم طريقة للبحث تستخدم رادار؟",
+        "ثلاث طرق للبحث الإخباري. [N03]"
+    ),
+
+    (
+        "ما خوارزمية البحث بالكلمات المفتاحية؟",
+        "خوارزمية BM25. [N04]"
+    ),
+
+    (
+        "على ماذا يعتمد البحث الدلالي؟",
+        "على التمثيلات المتجهية. [N05]"
+    ),
+
+    (
+        "ما آلية البحث الهجين؟",
+        "دمج البحث بالكلمات والبحث الدلالي. [N06]"
+    ),
+
+    (
+        "كيف تتم مراجعة الأخبار قبل النشر؟",
+        "من خلال المراجعة البشرية. [N07]"
+    ),
+
+    (
+        "ما وظيفة الخريطة التفاعلية؟",
+        "عرض المواقع الجغرافية للأخبار. [N08]"
+    ),
+
+    (
+        "كم عدد الصلاحيات التحريرية؟",
+        "ثلاث صلاحيات تحريرية. [N09]"
+    ),
+
+    (
+        "ما مؤشرات تقييم البحث؟",
+        "Hit@1 وHit@5 وMRR. [N10]"
+    )
+
+]
+
+# English Questions and Answers
+
+QA_en = [
+
+    (
+        "What news does Radar monitor?",
+        "Local and international news. [N11]"
+    ),
+
+    (
+        "How are news articles classified?",
+        "They are classified by topic. [N12]"
+    ),
+
+    (
+        "Which method combines search rankings?",
+        "Reciprocal Rank Fusion (RRF). [N13]"
+    ),
+
+    (
+        "What do news records include?",
+        "Source references. [N14]"
+    ),
+
+    (
+        "How does Radar reduce repeated news?",
+        "Through duplicate detection. [N15]"
+    ),
+
+    (
+        "What is the role of the editor?",
+        "Preparing and editing news articles. [N16]"
+    ),
+
+    (
+        "Who reviews editorial content?",
+        "The editor-in-chief. [N17]"
+    ),
+
+    (
+        "Who oversees news operations?",
+        "The news manager. [N18]"
+    ),
+
+    (
+        "How does AI assist editorial teams?",
+        "Through AI summarization. [N19]"
+    ),
+
+    (
+        "How are unsupported answers handled?",
+        "They are referred for human review. [N20]"
+    )
+
+]
+
+# Combine Questions
+
+QA = [
+
+    {"lang": "ar", "question": q, "answer": a}
+
+    for q, a in QA_ar
+
+] + [
+
+    {"lang": "en", "question": q, "answer": a}
+
+    for q, a in QA_en
+
+]
+
+QA = QA[:num_questions]
+
+# Available References
+
+available_refs = set(
+    re.findall(r"\[(.*?)\]", passages)
+)
+
+# Citation Evaluation
+
+results = []
+
+total_citations = 0
+
+valid_citations = 0
+
+invalid_citations = 0
+
+valid_answers = 0
+
+for i, item in enumerate(QA, 1):
+
+    question = item["question"]
+
+    answer = item["answer"]
+
+    # Prepare Prompt
+
+    prompt = f"{rules}\n{passages}\n{question}"
+
+    # Extract Citations
+
+    citations = re.findall(r"\[(.*?)\]", answer)
+
+    valid = [
+        ref for ref in citations
+        if ref in available_refs
+    ]
+
+    invalid = [
+        ref for ref in citations
+        if ref not in available_refs
+    ]
+
+    status = (
+        "Valid" if citations and not invalid
+        else "Needs Review"
+    )
+
+    total_citations += len(citations)
+
+    valid_citations += len(valid)
+
+    invalid_citations += len(invalid)
+
+    valid_answers += int(status == "Valid")
+
+    results.append({
+
+        "ID": i,
+
+        "Language": item["lang"],
+
+        "Question": question,
+
+        "Answer": answer,
+
+        "Citations": ", ".join(citations),
+
+        "Status": status
+
+    })
+
+# Performance Evaluation
+
+citation_rate = (
+    valid_citations / total_citations * 100
+    if total_citations else 0
+)
+
+answer_rate = (
+    valid_answers / len(QA) * 100
+    if QA else 0
+)
+
+# Results
+
+df = pd.DataFrame(results)
+
+print("Project:", project)
+
+print("Available References:", len(available_refs))
+
+print("Total Questions:", len(QA))
+
+print("Arabic Questions:", len(QA_ar))
+
+print("English Questions:", len(QA_en))
+
+print("--------------------")
+
+display(df)
+
+print("--------------------")
+
+print("Total Citations:", total_citations)
+
+print("Valid Citations:", valid_citations)
+
+print("Invalid Citations:", invalid_citations)
+
+print("Citation Validity:", round(citation_rate, 2), "%")
+
+print("Answer Citation Pass Rate:", round(answer_rate, 2), "%")
+
+print("Target:", target, "%")
+
+print(
+    "Status:",
+    "Met" if answer_rate &gt;= target
+    else "Needs Improvement"
+)
+
+# Human Review Queue
+
+human_queue = df[df["Status"] == "Needs Review"]
+
+print("Human Review Queue:", len(human_queue))
+
+if not human_queue.empty:
+
+    display(human_queue)
+</pre></details><details><summary>الخلية 30 — code</summary><pre dir="ltr" style="overflow:auto;text-align:left;white-space:pre-wrap">
+import re
+import pandas as pd
+
+# Settings
+
+project = "رادار"
+
+target = 95
+
+# Reference Documents
+
+documents = {
+
+    "N01.1": "تدعم رادار ثلاث طرق للبحث الإخباري.",
+
+    "N01.2": "تدعم رادار طريقتين للبحث الإخباري.",
+
+    "N02.1": "تدعم رادار اللغتين العربية والإنجليزية.",
+
+    "N03.1": "تخضع الأخبار للمراجعة البشرية قبل النشر.",
+
+    "N04.1": "تتضمن رادار ثلاث صلاحيات تحريرية.",
+
+    "N05.1": "Radar supports hybrid search.",
+
+    "N05.2": "Radar supports keyword search only.",
+
+    "N06.1": "Radar monitors local and international news."
+
+}
+
+# Active References
+
+active_refs = [
+
+    "N01.1",
+    "N02.1",
+    "N03.1",
+    "N04.1",
+    "N05.1",
+    "N06.1"
+
+]
+
+# Given References
+
+given_refs = [
+
+    "N01.1",
+    "N01.2",
+    "N02.1",
+    "N03.1",
+    "N04.1",
+    "N05.1",
+    "N05.2"
+
+]
+
+# Questions and Answers
+
+tests = [
+
+    {
+        "lang": "ar",
+        "question": "كم طريقة للبحث تدعم رادار؟",
+        "answer": "ثلاث طرق للبحث. [N01.1]",
+        "expected": "ثلاث طرق",
+        "expected_decision": "Accepted"
+    },
+
+    {
+        "lang": "ar",
+        "question": "ما عدد طرق البحث الإخباري؟",
+        "answer": "طريقتين للبحث. [N01.2]",
+        "expected": "ثلاث طرق",
+        "expected_decision": "Rejected"
+    },
+
+    {
+        "lang": "ar",
+        "question": "ما اللغات التي تدعمها رادار؟",
+        "answer": "العربية والإنجليزية. [N02.1]",
+        "expected": "العربية والإنجليزية",
+        "expected_decision": "Accepted"
+    },
+
+    {
+        "lang": "ar",
+        "question": "كيف تتم مراجعة الأخبار؟",
+        "answer": "المراجعة البشرية. [N03.1]",
+        "expected": "المراجعة البشرية",
+        "expected_decision": "Accepted"
+    },
+
+    {
+        "lang": "ar",
+        "question": "كم عدد الصلاحيات التحريرية؟",
+        "answer": "خمس صلاحيات تحريرية. [N04.1]",
+        "expected": "ثلاث صلاحيات",
+        "expected_decision": "Rejected"
+    },
+
+    {
+        "lang": "en",
+        "question": "Does Radar support hybrid search?",
+        "answer": "Radar supports hybrid search. [N05.1]",
+        "expected": "hybrid search",
+        "expected_decision": "Accepted"
+    },
+
+    {
+        "lang": "en",
+        "question": "Does Radar support keyword search only?",
+        "answer": "Keyword search only. [N05.2]",
+        "expected": "hybrid search",
+        "expected_decision": "Rejected"
+    },
+
+    {
+        "lang": "en",
+        "question": "What news does Radar monitor?",
+        "answer": "Local and international news. [N06.1]",
+        "expected": "local and international news",
+        "expected_decision": "Rejected"
+    },
+
+    {
+        "lang": "en",
+        "question": "Which advanced search method is supported?",
+        "answer": "Hybrid search.",
+        "expected": "hybrid search",
+        "expected_decision": "Rejected"
+    },
+
+    {
+        "lang": "en",
+        "question": "What search technology does Radar use?",
+        "answer": "Hybrid search. [N99.1]",
+        "expected": "hybrid search",
+        "expected_decision": "Rejected"
+    }
+
+]
+
+# Citation Checker
+
+results = []
+
+for i, test in enumerate(tests, 1):
+
+    question = test["question"]
+
+    answer = test["answer"]
+
+    expected = test["expected"].lower()
+
+    refs = re.findall(r"\[(.*?)\]", answer)
+
+    checks = {
+
+        "Cited": bool(refs),
+
+        "Exists": bool(refs) and all(
+            ref in documents for ref in refs
+        ),
+
+        "Given": bool(refs) and all(
+            ref in given_refs for ref in refs
+        ),
+
+        "In Force": bool(refs) and all(
+            ref in active_refs for ref in refs
+        ),
+
+        "Supports": (
+            bool(refs)
+            and expected in answer.lower()
+            and any(
+                expected in documents.get(ref, "").lower()
+                for ref in refs
+            )
+        )
+
+    }
+
+    decision = (
+        "Accepted" if all(checks.values())
+        else "Rejected"
+    )
+
+    results.append({
+
+        "ID": i,
+
+        "Language": test["lang"],
+
+        "Question": question,
+
+        "Answer": answer,
+
+        "Reference": ", ".join(refs),
+
+        **checks,
+
+        "Decision": decision,
+
+        "Expected Decision": test["expected_decision"],
+
+        "Correct": decision == test["expected_decision"]
+
+    })
+
+# Evaluation
+
+df = pd.DataFrame(results)
+
+total_tests = len(df)
+
+accepted = (df["Decision"] == "Accepted").sum()
+
+rejected = (df["Decision"] == "Rejected").sum()
+
+correct = df["Correct"].sum()
+
+accuracy = correct / total_tests * 100
+
+# Results
+
+print("Project:", project)
+
+print("Languages: Arabic and English")
+
+print("Total Documents:", len(documents))
+
+print("Active References:", len(active_refs))
+
+print("Total Tests:", total_tests)
+
+display(df)
+
+print("--------------------")
+
+print("Accepted Answers:", accepted)
+
+print("Rejected Answers:", rejected)
+
+print("Correct Decisions:", correct)
+
+print("Checker Accuracy:", round(accuracy, 2), "%")
+
+print("Target:", target, "%")
+
+print(
+    "Status:",
+    "Met" if accuracy &gt;= target
+    else "Needs Improvement"
+)
+
+# Human Review Queue
+
+human_queue = df[df["Decision"] == "Rejected"]
+
+print("Human Review Queue:", len(human_queue))
+
+display(human_queue)
+</pre></details></section></main><script>const data={"documents": {"N01.1": "تدعم رادار ثلاث طرق للبحث الإخباري.", "N01.2": "تدعم رادار طريقتين للبحث الإخباري.", "N02.1": "تدعم رادار اللغتين العربية والإنجليزية.", "N03.1": "تخضع الأخبار للمراجعة البشرية قبل النشر.", "N04.1": "تتضمن رادار ثلاث صلاحيات تحريرية.", "N05.1": "Radar supports hybrid search.", "N05.2": "Radar supports keyword search only.", "N06.1": "Radar monitors local and international news."}, "active_refs": ["N01.1", "N02.1", "N03.1", "N04.1", "N05.1", "N06.1"], "given_refs": ["N01.1", "N01.2", "N02.1", "N03.1", "N04.1", "N05.1", "N05.2"], "tests": [{"lang": "ar", "question": "كم طريقة للبحث تدعم رادار؟", "answer": "ثلاث طرق للبحث. [N01.1]", "expected": "ثلاث طرق", "expected_decision": "Accepted"}, {"lang": "ar", "question": "ما عدد طرق البحث الإخباري؟", "answer": "طريقتين للبحث. [N01.2]", "expected": "ثلاث طرق", "expected_decision": "Rejected"}, {"lang": "ar", "question": "ما اللغات التي تدعمها رادار؟", "answer": "العربية والإنجليزية. [N02.1]", "expected": "العربية والإنجليزية", "expected_decision": "Accepted"}, {"lang": "ar", "question": "كيف تتم مراجعة الأخبار؟", "answer": "المراجعة البشرية. [N03.1]", "expected": "المراجعة البشرية", "expected_decision": "Accepted"}, {"lang": "ar", "question": "كم عدد الصلاحيات التحريرية؟", "answer": "خمس صلاحيات تحريرية. [N04.1]", "expected": "ثلاث صلاحيات", "expected_decision": "Rejected"}, {"lang": "en", "question": "Does Radar support hybrid search?", "answer": "Radar supports hybrid search. [N05.1]", "expected": "hybrid search", "expected_decision": "Accepted"}, {"lang": "en", "question": "Does Radar support keyword search only?", "answer": "Keyword search only. [N05.2]", "expected": "hybrid search", "expected_decision": "Rejected"}, {"lang": "en", "question": "What news does Radar monitor?", "answer": "Local and international news. [N06.1]", "expected": "local and international news", "expected_decision": "Rejected"}, {"lang": "en", "question": "Which advanced search method is supported?", "answer": "Hybrid search.", "expected": "hybrid search", "expected_decision": "Rejected"}, {"lang": "en", "question": "What search technology does Radar use?", "answer": "Hybrid search. [N99.1]", "expected": "hybrid search", "expected_decision": "Rejected"}]};const $=id=>document.getElementById(id);const labels={Cited:'وجود استشهاد',Exists:'وجود المرجع',Given:'المرجع متاح للسؤال',InForce:'المرجع معتمد',Supports:'مطابقة العبارة المتوقعة'};function check(t,a){let r=[...a.matchAll(/\[(.*?)\]/g)].map(x=>x[1]),e=t.expected.toLowerCase();let c={Cited:!!r.length,Exists:!!r.length&&r.every(x=>Object.hasOwn(data.documents,x)),Given:!!r.length&&r.every(x=>data.given_refs.includes(x)),InForce:!!r.length&&r.every(x=>data.active_refs.includes(x)),Supports:!!r.length&&a.toLowerCase().includes(e)&&r.some(x=>(data.documents[x]||'').toLowerCase().includes(e))};return {c,decision:Object.values(c).every(Boolean)?'Accepted':'Rejected'}}function line(parent,txt,cls){let p=document.createElement('p');p.textContent=txt;p.className=cls||'';parent.append(p)}data.tests.forEach((t,i)=>{let o=document.createElement('option');o.value=i;o.textContent=(i+1)+' — '+t.question;$('choice').append(o)});function load(){let t=data.tests[+$('choice').value];$('question').textContent=t.question;$('answer').value=t.answer;$('result').replaceChildren()}$('choice').onchange=load;load();$('run').onclick=()=>{let t=data.tests[+$('choice').value],r=check(t,$('answer').value),el=$('result');el.replaceChildren();Object.entries(r.c).forEach(([k,v])=>line(el,(v?'✓ ':'✗ ')+labels[k],v?'ok':'bad'));line(el,r.decision==='Accepted'?'مطابق لقواعد الاختبار — بانتظار الاعتماد التحريري':'إحالة للمراجعة البشرية',r.decision==='Accepted'?'ok':'bad')};$('all').onclick=()=>{let el=$('metrics');el.replaceChildren();let rs=data.tests.map(t=>check(t,t.answer).decision),correct=rs.filter((r,i)=>r===data.tests[i].expected_decision).length;line(el,`دقة القرارات: ${correct/data.tests.length*100}% (${correct}/${data.tests.length})`);line(el,`مقبول: ${rs.filter(r=>r==='Accepted').length} | مراجعة بشرية: ${rs.filter(r=>r==='Rejected').length} | الهدف: 95%`);data.tests.forEach((t,i)=>line(el,`${i+1}. ${t.question} — ${rs[i]}`,rs[i]===t.expected_decision?'ok':'bad'))};Object.entries(data.documents).forEach(([k,v])=>line($('docs'),`${k} — ${v} (${data.active_refs.includes(k)?'معتمد':'غير معتمد'})`));
 function bubble(who,msg){const p=document.createElement('div');p.style.cssText='padding:12px;margin:8px 0;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:'+(who==='RADAR'?'#fff':'#d9eee8');const b=document.createElement('strong');b.textContent=who;const t=document.createElement('div');t.dir='auto';t.textContent=msg;p.dataset.who=who==='RADAR'?'radar':'user';p.append(b,t);$('chatlog').append(p);$('chatlog').scrollTop=$('chatlog').scrollHeight}
 const topics=[
 ['N01.1','ثلاث طرق','Three search methods',/طرق|عدد.*بحث|how many.*search|search methods/i],
