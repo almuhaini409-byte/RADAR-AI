@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+rank_bm25
+numpy
+sentence-transformers
+transformers>=4.51
+torch
