@@ -1,9 +1,13 @@
 # RADAR AI | رادار
 
+[![LIVE DEMO](https://img.shields.io/badge/LIVE_DEMO-Launch_RADAR_AI-00875A?style=for-the-badge)](https://almuhaini409-byte.github.io/RADAR-AI/)
+
+[تشغيل الديمو التفاعلي مباشرة](https://almuhaini409-byte.github.io/RADAR-AI/)
+
 نموذج تدريبي للرصد والتحقق الإعلامي بالعربية والإنجليزية.
 
 ## Live Demo
-افتح index.html في المتصفح، أو فعّل GitHub Pages من Settings → Pages → Deploy from a branch → main → / (root).
+اضغط زر LIVE DEMO أعلاه لفتح الواجهة المنشورة عبر GitHub Pages. ويمكن فتح index.html محليًا أيضًا.
 
 ## الملفات
 - RADAR_AI.ipynb: دفتر Colab الأصلي (30 خلية، منها تدريبات Wasil).
