@@ -1,0 +1,101 @@
+{
+  "documents": {
+    "N01.1": "تدعم رادار ثلاث طرق للبحث الإخباري.",
+    "N01.2": "تدعم رادار طريقتين للبحث الإخباري.",
+    "N02.1": "تدعم رادار اللغتين العربية والإنجليزية.",
+    "N03.1": "تخضع الأخبار للمراجعة البشرية قبل النشر.",
+    "N04.1": "تتضمن رادار ثلاث صلاحيات تحريرية.",
+    "N05.1": "Radar supports hybrid search.",
+    "N05.2": "Radar supports keyword search only.",
+    "N06.1": "Radar monitors local and international news."
+  },
+  "active_refs": [
+    "N01.1",
+    "N02.1",
+    "N03.1",
+    "N04.1",
+    "N05.1",
+    "N06.1"
+  ],
+  "given_refs": [
+    "N01.1",
+    "N01.2",
+    "N02.1",
+    "N03.1",
+    "N04.1",
+    "N05.1",
+    "N05.2"
+  ],
+  "tests": [
+    {
+      "lang": "ar",
+      "question": "كم طريقة للبحث تدعم رادار؟",
+      "answer": "ثلاث طرق للبحث. [N01.1]",
+      "expected": "ثلاث طرق",
+      "expected_decision": "Accepted"
+    },
+    {
+      "lang": "ar",
+      "question": "ما عدد طرق البحث الإخباري؟",
+      "answer": "طريقتين للبحث. [N01.2]",
+      "expected": "ثلاث طرق",
+      "expected_decision": "Rejected"
+    },
+    {
+      "lang": "ar",
+      "question": "ما اللغات التي تدعمها رادار؟",
+      "answer": "العربية والإنجليزية. [N02.1]",
+      "expected": "العربية والإنجليزية",
+      "expected_decision": "Accepted"
+    },
+    {
+      "lang": "ar",
+      "question": "كيف تتم مراجعة الأخبار؟",
+      "answer": "المراجعة البشرية. [N03.1]",
+      "expected": "المراجعة البشرية",
+      "expected_decision": "Accepted"
+    },
+    {
+      "lang": "ar",
+      "question": "كم عدد الصلاحيات التحريرية؟",
+      "answer": "خمس صلاحيات تحريرية. [N04.1]",
+      "expected": "ثلاث صلاحيات",
+      "expected_decision": "Rejected"
+    },
+    {
+      "lang": "en",
+      "question": "Does Radar support hybrid search?",
+      "answer": "Radar supports hybrid search. [N05.1]",
+      "expected": "hybrid search",
+      "expected_decision": "Accepted"
+    },
+    {
+      "lang": "en",
+      "question": "Does Radar support keyword search only?",
+      "answer": "Keyword search only. [N05.2]",
+      "expected": "hybrid search",
+      "expected_decision": "Rejected"
+    },
+    {
+      "lang": "en",
+      "question": "What news does Radar monitor?",
+      "answer": "Local and international news. [N06.1]",
+      "expected": "local and international news",
+      "expected_decision": "Rejected"
+    },
+    {
+      "lang": "en",
+      "question": "Which advanced search method is supported?",
+      "answer": "Hybrid search.",
+      "expected": "hybrid search",
+      "expected_decision": "Rejected"
+    },
+    {
+      "lang": "en",
+      "question": "What search technology does Radar use?",
+      "answer": "Hybrid search. [N99.1]",
+      "expected": "hybrid search",
+      "expected_decision": "Rejected"
+    }
+  ]
+}
