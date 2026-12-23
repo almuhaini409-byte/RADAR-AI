@@ -1,0 +1,2 @@
+# RADAR backend
+Run `pip install -r requirements.txt` then `uvicorn app:app --host 0.0.0.0 --port 8000` from this directory. Deploy to an HTTPS Python host before connecting the public website. Original functions extracted from notebook cells 22, 26, 27 and reference data from cell 30. Citation ID validation is not semantic verification. No live news feed. Models download on first request. Public deployment needs authentication/rate limits.
